@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222 47% 31%; /* #2B4A8A Amana Deep Institutional Navy */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 160 45% 36%; /* #317A5A Amana Forest Accountability Green */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 43 96% 56%; /* #F5A623 Warm Amber Accent */
+    --accent-foreground: 222 47% 31%;
+
+    --destructive: 0 72% 51%; /* #DC2626 Danger Red */
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222 47% 31%;
+
+    --radius: 0.5rem;
+
+    /* Amana Specific Brand Tokens */
+    --amana-primary: 222 47% 31%;
+    --amana-secondary: 160 45% 36%;
+    --amana-accent: 43 96% 56%;
+    --amana-danger: 0 72% 51%;
+    --amana-warning: 32 95% 52%;
+    --amana-success: 142 70% 35%;
+    --amana-info: 210 100% 45%;
+
+    /* Status Token Colors */
+    --status-available: var(--amana-success);
+    --status-overdue: var(--amana-danger);
+    --status-due-soon: var(--amana-warning);
+    --status-on-time: var(--amana-success);
+    --status-pending: var(--amana-warning);
+    --status-paid: var(--amana-success);
+    --status-waived: var(--amana-info);
+    --status-disputed: var(--amana-warning);
+    --status-suspended: var(--amana-danger);
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
