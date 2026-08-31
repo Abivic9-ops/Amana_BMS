@@ -20,18 +20,18 @@ export function RoleSwitcherBanner() {
   const { currentRole, setRole, currentUser } = useRoleContext();
 
   return (
-    <div className="bg-slate-900 text-slate-100 px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 shadow-inner">
+    <div className="bg-[#1D4ED8] text-white px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 border-b border-blue-700 shadow-sm">
       <div className="flex items-center gap-2">
-        <span className="font-semibold text-amber-400 flex items-center gap-1">
+        <span className="font-bold text-[#F59E0B] flex items-center gap-1.5">
           <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           ROLE PREVIEW:
         </span>
-        <span className="text-slate-300">Viewing as</span>
-        <Badge variant="outline" className="bg-slate-800 text-slate-100 border-slate-700 gap-1.5 py-0.5">
+        <span className="text-blue-100 font-medium">Viewing as</span>
+        <Badge variant="outline" className="bg-blue-700/60 text-white border-blue-500/50 gap-1.5 py-0.5 font-semibold">
           {ROLE_ICONS[currentRole]}
           {USER_ROLES[currentRole].label}
         </Badge>
-        <span className="text-slate-400 hidden sm:inline">({currentUser.name} — {currentUser.schoolName})</span>
+        <span className="text-blue-200 hidden sm:inline">({currentUser.name} — {currentUser.schoolName})</span>
       </div>
 
       <div className="flex items-center gap-1 overflow-x-auto py-1">
@@ -39,10 +39,10 @@ export function RoleSwitcherBanner() {
           <button
             key={role}
             onClick={() => setRole(role)}
-            className={`px-2 py-1 rounded transition-all flex items-center gap-1.5 ${
+            className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1.5 text-[11px] font-semibold ${
               currentRole === role
-                ? "bg-amber-500 text-slate-950 font-bold shadow"
-                : "bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white"
+                ? "bg-[#F59E0B] text-[#1E3A8A] shadow-sm"
+                : "bg-blue-700/50 text-blue-100 hover:bg-blue-600 hover:text-white"
             }`}
           >
             {ROLE_ICONS[role]}

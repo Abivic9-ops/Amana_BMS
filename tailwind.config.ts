@@ -47,14 +47,16 @@ const config: Config = {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
-        // Amana System Tokens
+        // Amana Vibrant System Tokens
         amana: {
-          navy: "#050E26",
-          navyDark: "#030A1A",
-          gold: "#E6A100",
-          amber: "#F5A623",
-          blueLight: "#F0F5FF",
-          borderLight: "#E2E8F0",
+          blue: "#1D4ED8",         /* Bright vibrant blue (primary) */
+          blueMid: "#2563EB",      /* Slightly lighter blue */
+          blueLight: "#3B82F6",    /* Active/hover blue */
+          blueDark: "#1E3A8A",     /* Deeper blue for gradients */
+          gold: "#F59E0B",         /* Rich amber gold accent */
+          goldLight: "#FBBF24",    /* Lighter gold for highlights */
+          surface: "#EFF6FF",      /* Light blue tinted surface */
+          borderLight: "#DBEAFE",  /* Light blue border */
         },
       },
       borderRadius: {

@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
+    --background: 0 0% 100%;
     --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
@@ -13,68 +13,28 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    /* Amana Deep Navy (#071536) */
-    --primary: 222 77% 12%;
+    /* Amana Vibrant Blue (#1D4ED8) */
+    --primary: 224 73% 48%;
     --primary-foreground: 0 0% 100%;
 
-    /* Amana Gold/Amber Accent (#E6A100 / #F5A623) */
-    --secondary: 43 96% 48%;
-    --secondary-foreground: 222 77% 12%;
+    /* Amana Gold (#F59E0B) */
+    --secondary: 38 92% 50%;
+    --secondary-foreground: 224 73% 20%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 214 100% 97%;
+    --muted-foreground: 215 16% 47%;
 
-    --accent: 43 96% 52%;
-    --accent-foreground: 222 77% 12%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 224 73% 20%;
 
     --destructive: 0 72% 51%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222 77% 12%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 224 73% 48%;
 
     --radius: 0.75rem;
-
-    /* Amana Brand Tokens */
-    --amana-navy: 222 77% 12%;        /* #071536 */
-    --amana-gold: 43 96% 48%;         /* #E6A100 */
-    --amana-gold-light: 43 96% 56%;   /* #F5A623 */
-    --amana-blue-light: 214 100% 96%; /* #EBF3FF */
-    --amana-danger: 0 72% 51%;
-    --amana-warning: 32 95% 52%;
-    --amana-success: 142 70% 35%;
-    --amana-info: 210 100% 45%;
-  }
-
-  .dark {
-    --background: 224 71% 4%;        /* #030A1A */
-    --foreground: 210 40% 98%;
-
-    --card: 222 60% 7%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222 60% 7%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 43 96% 52%;
-    --primary-foreground: 222 77% 12%;
-
-    --secondary: 222 77% 16%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 43 96% 52%;
   }
 }
 
@@ -83,6 +43,6 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased selection:bg-amber-500/20 selection:text-amber-500;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-blue-600/20 selection:text-blue-700;
   }
 }
