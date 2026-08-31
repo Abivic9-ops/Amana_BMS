@@ -5,7 +5,7 @@ import { RoleSwitcherBanner } from "./role-switcher-banner";
 import { SidebarNav } from "./sidebar-nav";
 import { useRoleContext } from "@/context/role-context";
 import { USER_ROLES } from "@/lib/constants";
-import { Bell, Menu, X, Search, ShieldCheck } from "lucide-react";
+import { Bell, Mail, Menu, X, Search, Command } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
@@ -13,8 +13,8 @@ export function AuthenticatedLayout({ children }: { children: React.ReactNode })
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 font-sans">
-      {/* Top Interactive Role Preview Switcher */}
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 font-sans">
+      {/* Top Role Preview Switcher Banner */}
       <RoleSwitcherBanner />
 
       <div className="flex-1 flex overflow-hidden">
@@ -44,60 +44,81 @@ export function AuthenticatedLayout({ children }: { children: React.ReactNode })
 
         {/* Main Content Area */}
         <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-          {/* Header Bar */}
-          <header className="h-16 border-b bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 px-4 md:px-6 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+          {/* Header Bar matching media_1788173712671.jpg */}
+          <header className="h-16 border-b bg-white border-slate-200 px-4 md:px-8 flex items-center justify-between sticky top-0 z-30 shadow-xs">
+            
+            {/* Left: Mobile Toggle & Live Status Indicator */}
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setMobileSidebarOpen(true)}
-                className="md:hidden p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="md:hidden p-2 rounded-lg hover:bg-slate-100 text-slate-700"
               >
-                <Menu className="w-5 h-5 text-slate-700 dark:text-slate-300" />
+                <Menu className="w-5 h-5" />
               </button>
 
               <div className="flex items-center gap-2">
-                <Badge variant="outline" className="hidden sm:inline-flex border-slate-300">
-                  {currentUser.schoolName}
-                </Badge>
-                <span className="text-slate-400 hidden sm:inline">•</span>
-                <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
-                  {USER_ROLES[currentRole].label} Portal
-                </span>
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="text-xs font-bold text-slate-700">Live</span>
               </div>
             </div>
 
-            {/* Header Right Actions */}
-            <div className="flex items-center gap-3">
-              <div className="relative hidden sm:block w-48 lg:w-64">
-                <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
-                <input
-                  type="text"
-                  placeholder="Quick search..."
-                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-full border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/40 focus:border-[#1D4ED8] transition-colors"
-                />
+            {/* Center: Global Search Bar with ⌘K Badge */}
+            <div className="relative hidden sm:block w-72 lg:w-[480px]">
+              <Search className="w-4 h-4 absolute left-3.5 top-2.5 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Search books, students, staff, reservations..."
+                className="w-full pl-10 pr-12 py-2 text-xs rounded-full border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30 focus:border-[#1D4ED8] transition-all font-medium text-slate-800 placeholder:text-slate-400"
+              />
+              <div className="absolute right-3 top-2 flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-slate-200/70 border border-slate-300 text-[10px] font-mono text-slate-600 font-bold select-none">
+                <Command className="w-2.5 h-2.5" />
+                <span>K</span>
               </div>
+            </div>
 
-              <button className="relative p-2 rounded-full hover:bg-blue-50 text-slate-600 transition-colors">
-                <Bell className="w-5 h-5" />
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+            {/* Right: Notifications, Messages, User Profile */}
+            <div className="flex items-center gap-3 sm:gap-4">
+              
+              {/* Notification Bell with Badge 6 */}
+              <button className="relative p-2 rounded-full hover:bg-slate-100 text-slate-600 transition-colors">
+                <Bell className="w-5 h-5 text-slate-700" />
+                <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">
+                  6
+                </span>
               </button>
 
-              <div className="h-6 w-px bg-slate-200 mx-1" />
-
-              <div className="flex items-center gap-2">
-                <img
-                  src={currentUser.avatarUrl}
-                  alt={currentUser.name}
-                  className="w-8 h-8 rounded-full object-cover border-2 border-[#1D4ED8]"
-                />
-                <span className="text-xs font-semibold text-slate-800 hidden lg:inline">
-                  {currentUser.name}
+              {/* Messages Mail Icon with Badge 4 */}
+              <button className="relative p-2 rounded-full hover:bg-slate-100 text-slate-600 transition-colors">
+                <Mail className="w-5 h-5 text-slate-700" />
+                <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">
+                  4
                 </span>
+              </button>
+
+              <div className="h-7 w-px bg-slate-200 mx-0.5" />
+
+              {/* Profile Avatar & Info */}
+              <div className="flex items-center gap-2.5">
+                <img
+                  src={currentUser.avatarUrl || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150"}
+                  alt={currentUser.name}
+                  className="w-9 h-9 rounded-full object-cover border-2 border-emerald-500 shadow-xs"
+                />
+                <div className="hidden lg:flex flex-col">
+                  <span className="text-xs font-bold text-slate-900 leading-tight">
+                    {currentUser.name}
+                  </span>
+                  <span className="text-[11px] font-medium text-slate-500 leading-tight mt-0.5">
+                    Book Custodian • Library
+                  </span>
+                </div>
               </div>
+
             </div>
           </header>
 
           {/* Page Content Viewport */}
-          <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto">
+          <main className="flex-1 p-4 md:p-8 max-w-[1500px] w-full mx-auto space-y-6">
             {children}
           </main>
         </div>
