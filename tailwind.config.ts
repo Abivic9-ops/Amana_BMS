@@ -9,6 +9,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-poppins)", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
+      },
       colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
@@ -45,13 +49,12 @@ const config: Config = {
         ring: "hsl(var(--ring))",
         // Amana System Tokens
         amana: {
-          primary: "hsl(var(--amana-primary))",
-          secondary: "hsl(var(--amana-secondary))",
-          accent: "hsl(var(--amana-accent))",
-          danger: "hsl(var(--amana-danger))",
-          warning: "hsl(var(--amana-warning))",
-          success: "hsl(var(--amana-success))",
-          info: "hsl(var(--amana-info))",
+          navy: "#050E26",
+          navyDark: "#030A1A",
+          gold: "#E6A100",
+          amber: "#F5A623",
+          blueLight: "#F0F5FF",
+          borderLight: "#E2E8F0",
         },
       },
       borderRadius: {
