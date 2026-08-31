@@ -38,6 +38,15 @@ import {
   MessageSquare,
   ChevronRight,
   TrendingUp,
+  ShieldAlert,
+  Database,
+  Mail,
+  CreditCard,
+  Activity,
+  HardDrive,
+  HelpCircle,
+  Headphones,
+  FileCode2,
 } from "lucide-react";
 
 export interface NavSection {
@@ -55,8 +64,71 @@ export interface NavSection {
   items: NavItem[];
 }
 
+export interface NavSection {
+  title?: string;
+  items: NavItem[];
+}
+
 export function getRoleNavSections(role: UserRole): NavSection[] {
   switch (role) {
+    case "super_admin":
+      return [
+        {
+          items: [
+            { label: "Platform Overview", href: "/super-admin/dashboard", icon: <LayoutDashboard className="w-4 h-4" /> },
+          ]
+        },
+        {
+          title: "SCHOOLS",
+          items: [
+            { label: "School Management", href: "/super-admin/schools", icon: <Building2 className="w-4 h-4" /> },
+            { label: "Pending Approvals", href: "/super-admin/approvals", icon: <ShieldAlert className="w-4 h-4" />, badge: "12" },
+          ]
+        },
+        {
+          title: "USERS",
+          items: [
+            { label: "User Management", href: "/super-admin/users", icon: <Users className="w-4 h-4" /> },
+            { label: "Bookstorian Management", href: "/super-admin/bookstorians", icon: <UserCheck className="w-4 h-4" /> },
+          ]
+        },
+        {
+          title: "IDENTITY",
+          items: [
+            { label: "QR Code Management", href: "/super-admin/qr-management", icon: <QrCode className="w-4 h-4" /> },
+          ]
+        },
+        {
+          title: "INTEGRITY & DATA",
+          items: [
+            { label: "Data & Integrity Tools", href: "/super-admin/integrity", icon: <ShieldCheck className="w-4 h-4" /> },
+            { label: "Audit Log – God View", href: "/super-admin/audit-log", icon: <History className="w-4 h-4" /> },
+          ]
+        },
+        {
+          title: "PLATFORM",
+          items: [
+            { label: "Platform Settings", href: "/super-admin/settings", icon: <Settings className="w-4 h-4" /> },
+            { label: "Email/SMS Templates", href: "/super-admin/templates", icon: <Mail className="w-4 h-4" /> },
+            { label: "Subscription Tiers & Pricing", href: "/super-admin/subscriptions", icon: <CreditCard className="w-4 h-4" /> },
+          ]
+        },
+        {
+          title: "SYSTEM",
+          items: [
+            { label: "System Health", href: "/super-admin/system-health", icon: <Activity className="w-4 h-4" /> },
+            { label: "Backup & Maintenance", href: "/super-admin/backup", icon: <HardDrive className="w-4 h-4" /> },
+          ]
+        },
+        {
+          title: "HELP & SUPPORT",
+          items: [
+            { label: "Help Center", href: "/super-admin/help", icon: <HelpCircle className="w-4 h-4" /> },
+            { label: "Contact Support", href: "/super-admin/contact", icon: <Headphones className="w-4 h-4" /> },
+          ]
+        }
+      ];
+
     case "school_admin":
       return [
         {
@@ -288,21 +360,6 @@ export function getRoleNavSections(role: UserRole): NavSection[] {
         }
       ];
 
-    case "super_admin":
-      return [
-        {
-          items: [
-            { label: "Overview", href: "/super-admin/dashboard", icon: <LayoutDashboard className="w-4 h-4" /> },
-            { label: "Schools", href: "/super-admin/schools", icon: <Building2 className="w-4 h-4" /> },
-            { label: "Users", href: "/super-admin/users", icon: <Users className="w-4 h-4" /> },
-            { label: "QR Management", href: "/super-admin/qr-management", icon: <QrCode className="w-4 h-4" /> },
-            { label: "Integrity Tools", href: "/super-admin/integrity", icon: <ShieldCheck className="w-4 h-4" /> },
-            { label: "Audit Log", href: "/super-admin/audit-log", icon: <History className="w-4 h-4" /> },
-            { label: "Platform Settings", href: "/super-admin/settings", icon: <Settings className="w-4 h-4" /> },
-          ]
-        }
-      ];
-
     default:
       return [
         {
@@ -318,7 +375,7 @@ export function getRoleNavSections(role: UserRole): NavSection[] {
 
 export function SidebarNav() {
   const pathname = usePathname();
-  const { currentRole, currentUser } = useRoleContext();
+  const { currentRole } = useRoleContext();
   const sections = getRoleNavSections(currentRole);
 
   return (
